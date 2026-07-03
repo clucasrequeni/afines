@@ -469,11 +469,9 @@ footer a:hover{color:var(--paper)}
 </head>
 <body>
 
-<!-- Fondo: campo de afinidad interactivo -->
 <canvas id="field" aria-hidden="true"></canvas>
 <div class="vignette" aria-hidden="true"></div>
 
-<!-- Hilo que se dibuja con el scroll -->
 <svg id="thread" aria-hidden="true" preserveAspectRatio="none">
   <defs>
     <linearGradient id="threadGrad" x1="0" y1="0" x2="0" y2="1">
@@ -485,13 +483,11 @@ footer a:hover{color:var(--paper)}
   <path id="threadPath" d=""/>
 </svg>
 
-<!-- ═════════ NAV ═════════ -->
 <nav class="nav" id="nav">
   <a class="brand" href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false">Afines</a>
   <button class="btn-login" onclick="openAuth()">Iniciar sesión</button>
 </nav>
 
-<!-- ═════════ HERO ═════════ -->
 <header class="hero">
   <div class="hero-eyebrow">Afines · afinidad por palabras</div>
   <h1>No busques perfiles.<br>Encuentra a quien <em>piensa como tú</em>.</h1>
@@ -511,7 +507,6 @@ footer a:hover{color:var(--paper)}
   </div>
 </header>
 
-<!-- ═════════ QUÉ ES AFINES ═════════ -->
 <section class="sec">
   <div class="wrap">
     <div class="eyebrow reveal">El proyecto</div>
@@ -524,13 +519,12 @@ footer a:hover{color:var(--paper)}
     </p>
     <p class="sec-desc reveal">
       Cada día hay un tema nuevo — trabajo, familia, dinero, miedos, planes — con cinco preguntas
-      abiertas. Tus respuestas se comparan con las de todos los demás usuarios y solo desbloqueas
+      biertas. Tus respuestas se comparan con las de todos los demás usuarios y solo desbloqueas
       el chat con tus <strong>mejores afinidades</strong>. La conversación empieza donde ya hay algo en común.
     </p>
   </div>
 </section>
 
-<!-- ═════════ CÓMO FUNCIONA ═════════ -->
 <section class="sec" id="como">
   <div class="wrap">
     <div class="eyebrow reveal">Cómo funciona</div>
@@ -538,7 +532,6 @@ footer a:hover{color:var(--paper)}
 
     <div class="steps">
 
-      <!-- 1 -->
       <div class="step reveal">
         <div class="step-txt">
           <div class="step-n">Paso 1 — cada mañana</div>
@@ -557,7 +550,6 @@ footer a:hover{color:var(--paper)}
         </div>
       </div>
 
-      <!-- 2 -->
       <div class="step rev reveal">
         <div class="step-txt">
           <div class="step-n">Paso 2 — la comparación</div>
@@ -585,7 +577,6 @@ footer a:hover{color:var(--paper)}
         </div>
       </div>
 
-      <!-- 3 -->
       <div class="step reveal">
         <div class="step-txt">
           <div class="step-n">Paso 3 — la conexión</div>
@@ -606,7 +597,6 @@ footer a:hover{color:var(--paper)}
   </div>
 </section>
 
-<!-- ═════════ CAPTURAS ═════════ -->
 <section class="sec" style="padding-bottom:40px">
   <div class="wrap">
     <div class="eyebrow reveal">Dentro de la app</div>
@@ -620,7 +610,6 @@ footer a:hover{color:var(--paper)}
   </div>
 </section>
 
-<!-- ═════════ AFINES FIESTA ═════════ -->
 <section class="sec">
   <div class="wrap">
     <div class="fiesta reveal">
@@ -647,7 +636,6 @@ footer a:hover{color:var(--paper)}
   </div>
 </section>
 
-<!-- ═════════ CIERRE ═════════ -->
 <section class="sec final">
   <div class="wrap">
     <h2 class="sec-title reveal">La pregunta de hoy<br>ya te está <em>esperando</em>.</h2>
@@ -664,7 +652,6 @@ footer a:hover{color:var(--paper)}
   <span>© 2026 Afines</span>
 </footer>
 
-<!-- ═════════ AUTH MODAL ═════════ -->
 <div id="authModalBg" class="auth-modal-bg" onclick="if(event.target===this)closeAuth()">
   <div class="auth-modal" role="dialog" aria-modal="true" aria-label="Acceso a Afines">
     <button class="auth-close" onclick="closeAuth()" aria-label="Cerrar">×</button>
@@ -697,7 +684,7 @@ footer a:hover{color:var(--paper)}
 </div>
 
 <script>
-/* ═════════════════ SUPABASE (sin cambios funcionales) ═════════════════ */
+/* ═════════════════ SUPABASE ═════════════════ */
 const SUPABASE_URL      = 'https://ptvucjcexkjqlbfqbwed.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_aRxp8PS5IDW_XxkpG74o6A_EsEXcvR-';
 let sb = null;
@@ -714,7 +701,7 @@ function initSupa() {
 
 let authMode = 'login';
 function openAuth()  { document.getElementById('authModalBg').classList.add('open'); }
-function closeAuth() { document.getElementById('authModalBg').classList.remove('open'); }
+function closeAuth() { document.getElementById('authModalBg').classList.remove('remove'); document.getElementById('authModalBg').classList.remove('open'); }
 
 function switchTab(mode) {
   authMode = mode;
@@ -747,7 +734,7 @@ async function doAuth() {
 
   document.getElementById('authFormWrap').style.display = 'none';
   document.getElementById('authSuccess').style.display  = 'block';
-  setTimeout(() => { window.location.href = 'app.html'; }, 1200);
+  setTimeout(() => { window.location.href = './app.html'; }, 1200);
 }
 
 function showAuthError(msg) {
@@ -760,199 +747,115 @@ initSupa();
 /* ═════════════════ PREFERENCIAS DE MOVIMIENTO ═════════════════ */
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* ═════════════════ FONDO: CAMPO DE AFINIDAD ═════════════════
- * Partículas de dos familias (coral = tú, azul = los demás).
- * Cuando dos partículas de familia distinta se acercan, se dibuja
- * un hilo violeta entre ellas: literalmente, afinidad encontrándose.
- * El cursor atrae partículas; el scroll desplaza el campo (parallax).
- */
-const cv  = document.getElementById('field');
-const ctx = cv.getContext('2d');
-let W, H, pts = [], mouse = { x: -9999, y: -9999 };
-let scrollDrift = 0;
+/* ═════════════════ FONDO: CAMPO DE AFINIDAD (INTERACTIVO) ═════════════════ */
+const canvas = document.getElementById('field');
+const ctx = canvas.getContext('2d');
+let particles = [];
 
-function resizeField() {
-  W = cv.width  = window.innerWidth;
-  H = cv.height = window.innerHeight;
-  const n = Math.min(90, Math.floor(W * H / 16000));
-  pts = Array.from({ length: n }, (_, i) => ({
-    x: Math.random() * W,
-    y: Math.random() * H,
-    vx: (Math.random() - .5) * .35,
-    vy: (Math.random() - .5) * .35,
-    r: 1.2 + Math.random() * 1.8,
-    fam: i % 2   // 0 = coral, 1 = azul
-  }));
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
 }
-resizeField();
-window.addEventListener('resize', resizeField);
+window.addEventListener('resize', resizeCanvas);
+resizeCanvas();
 
-window.addEventListener('pointermove', e => { mouse.x = e.clientX; mouse.y = e.clientY; }, { passive: true });
-window.addEventListener('pointerleave', () => { mouse.x = -9999; mouse.y = -9999; });
-
-let lastScroll = window.scrollY;
-window.addEventListener('scroll', () => {
-  scrollDrift += (window.scrollY - lastScroll) * 0.06;
-  lastScroll = window.scrollY;
-}, { passive: true });
-
-const COLORS = ['255,122,69', '91,139,255'];  // coral, azul
-
-function drawField() {
-  ctx.clearRect(0, 0, W, H);
-  scrollDrift *= 0.92;
-
-  for (const p of pts) {
-    p.x += p.vx;
-    p.y += p.vy + scrollDrift * 0.15;
-
-    // atracción suave hacia el cursor
-    const dxm = mouse.x - p.x, dym = mouse.y - p.y;
-    const dm = Math.hypot(dxm, dym);
-    if (dm < 200 && dm > 0.001) {
-      p.vx += (dxm / dm) * 0.012;
-      p.vy += (dym / dm) * 0.012;
-    }
-    // fricción y límites de velocidad
-    p.vx = Math.max(-.6, Math.min(.6, p.vx * 0.995));
-    p.vy = Math.max(-.6, Math.min(.6, p.vy * 0.995));
-
-    // wrap
-    if (p.x < -20) p.x = W + 20; if (p.x > W + 20) p.x = -20;
-    if (p.y < -20) p.y = H + 20; if (p.y > H + 20) p.y = -20;
+class Particle {
+  constructor() {
+    this.reset();
   }
-
-  // hilos: solo entre familias distintas
-  for (let i = 0; i < pts.length; i++) {
-    for (let j = i + 1; j < pts.length; j++) {
-      const a = pts[i], b = pts[j];
-      if (a.fam === b.fam) continue;
-      const d = Math.hypot(a.x - b.x, a.y - b.y);
-      if (d < 130) {
-        const t = 1 - d / 130;
-        const grad = ctx.createLinearGradient(a.x, a.y, b.x, b.y);
-        grad.addColorStop(0, `rgba(${COLORS[a.fam]},${t * .5})`);
-        grad.addColorStop(1, `rgba(${COLORS[b.fam]},${t * .5})`);
-        ctx.strokeStyle = grad;
-        ctx.lineWidth = t * 1.1;
-        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
-      }
+  reset() {
+    this.x = Math.random() * canvas.width;
+    this.y = Math.random() * canvas.height;
+    this.size = Math.random() * 2 + 1;
+    this.speedX = (Math.random() - 0.5) * 0.4;
+    this.speedY = (Math.random() - 0.5) * 0.4;
+    this.color = Math.random() > 0.5 ? '#ff7a45' : '#5b8bff';
+    this.alpha = Math.random() * 0.5 + 0.1;
+  }
+  update() {
+    this.x += this.speedX;
+    this.y += this.speedY;
+    if (this.x < 0 || this.x > canvas.width || this.y < 0 || this.y > canvas.height) {
+      this.reset();
     }
   }
-
-  // puntos
-  for (const p of pts) {
-    ctx.fillStyle = `rgba(${COLORS[p.fam]},0.85)`;
-    ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+  draw() {
+    ctx.save();
+    ctx.globalAlpha = this.alpha;
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+    ctx.fillStyle = this.color;
+    ctx.fill();
+    ctx.restore();
   }
-
-  if (!reduceMotion) requestAnimationFrame(drawField);
 }
-drawField(); // con reduced-motion pinta un frame estático
 
-/* ═════════════════ HILO QUE SE DIBUJA CON EL SCROLL ═════════════════ */
-const threadSvg  = document.getElementById('thread');
-const threadPath = document.getElementById('threadPath');
-let threadLen = 0;
-
-function buildThread() {
-  const docH = document.documentElement.scrollHeight;
-  const w = window.innerWidth;
-  threadSvg.setAttribute('width', w);
-  threadSvg.setAttribute('height', docH);
-  threadSvg.style.height = docH + 'px';
-
-  // Serpentea suavemente por los márgenes, de arriba a abajo
-  const cx = w * 0.5, amp = Math.min(w * 0.34, 420);
-  let d = `M ${cx - amp} ${window.innerHeight * 0.85}`;
-  const steps = 7;
-  for (let i = 1; i <= steps; i++) {
-    const y  = window.innerHeight * 0.85 + (docH - window.innerHeight * 1.4) * (i / steps);
-    const x  = cx + amp * (i % 2 === 0 ? -1 : 1) * (0.55 + 0.45 * Math.sin(i * 1.7));
-    const py = window.innerHeight * 0.85 + (docH - window.innerHeight * 1.4) * ((i - .5) / steps);
-    d += ` Q ${cx + (i % 2 === 0 ? amp : -amp) * 1.15} ${py}, ${x} ${y}`;
+if (!reduceMotion) {
+  for (let i = 0; i < 60; i++) particles.push(new Particle());
+  function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    particles.forEach(p => { p.update(); p.draw(); });
+    requestAnimationFrame(animate);
   }
-  threadPath.setAttribute('d', d);
-  threadLen = threadPath.getTotalLength();
-  threadPath.style.strokeDasharray  = threadLen;
-  threadPath.style.strokeDashoffset = reduceMotion ? 0 : threadLen;
-}
-buildThread();
-window.addEventListener('resize', buildThread);
-
-window.addEventListener('scroll', () => {
-  if (reduceMotion) return;
-  const max = document.documentElement.scrollHeight - window.innerHeight;
-  const t = max > 0 ? window.scrollY / max : 0;
-  threadPath.style.strokeDashoffset = threadLen * (1 - Math.min(1, t * 1.15));
-}, { passive: true });
-
-/* ═════════════════ NAV SCROLLED ═════════════════ */
-const nav = document.getElementById('nav');
-window.addEventListener('scroll', () => {
-  nav.classList.toggle('scrolled', window.scrollY > 40);
-}, { passive: true });
-
-/* ═════════════════ PREGUNTA DEL DÍA (typewriter, rota por fecha) ═════════════════ */
-const QUESTIONS = [
-  '¿Qué defenderías aunque te quedaras solo defendiéndolo?',
-  '¿Cuánto sacrificarías de tu vida personal por un proyecto que amas?',
-  '¿Qué te hace perder la noción del tiempo?',
-  '¿Perdonarías antes una mentira o un silencio?',
-  '¿Qué versión de ti mismo echas de menos?',
-  '¿El dinero compra tranquilidad o solo la aplaza?',
-  '¿Qué conversación llevas años posponiendo?'
-];
-const qEl = document.getElementById('typeQ');
-const todayQ = QUESTIONS[Math.floor(Date.now() / 86400000) % QUESTIONS.length];
-if (reduceMotion) {
-  qEl.textContent = todayQ;
-} else {
-  let qi = 0;
-  (function typeNext() {
-    if (qi <= todayQ.length) {
-      qEl.textContent = todayQ.slice(0, qi++);
-      setTimeout(typeNext, 34 + Math.random() * 40);
-    }
-  })();
+  animate();
 }
 
-/* ═════════════════ DEMO: contador de caracteres ═════════════════ */
+/* ═════════════════ MÁQUINA DE ESCRIBIR (HERO) ═════════════════ */
+const questionText = "¿Cuánto sacrificarías de tu vida personal por un proyecto que amas?";
+let qIndex = 0;
+function typeQuestion() {
+  if (qIndex < questionText.length) {
+    document.getElementById('typeQ').textContent += questionText.charAt(qIndex);
+    qIndex++;
+    setTimeout(typeQuestion, 50);
+  }
+}
+setTimeout(typeQuestion, 1000);
+
+/* ═════════════════ CONTADOR DE TEXTAREA ═════════════════ */
 const demoInput = document.getElementById('demoInput');
-const demoCount = document.getElementById('demoCount');
-demoInput.addEventListener('input', () => { demoCount.textContent = demoInput.value.length; });
+if(demoInput) {
+  demoInput.addEventListener('input', (e) => {
+    document.getElementById('demoCount').textContent = e.target.value.length;
+  });
+}
 
-/* ═════════════════ REVEAL + % ANIMADO + CHAT ═════════════════ */
-const io = new IntersectionObserver(entries => {
-  for (const e of entries) {
-    if (!e.isIntersecting) continue;
-    e.target.classList.add('in');
-    io.unobserve(e.target);
+/* ═════════════════ INTERSECTION OBSERVER (REVEAL ANIMATIONS) ═════════════════ */
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting) {
+      entry.target.classList.add('in');
+      if(entry.target.id === 'cmpBlock') animatePercentage();
+      if(entry.target.id === 'como') document.getElementById('chatDemo').classList.add('in');
+    }
+  });
+}, { threshold: 0.1 });
+reveals.forEach(r => observer.observe(r));
+
+function animatePercentage() {
+  const pctEl = document.getElementById('cmpPct');
+  if(!pctEl || pctEl.textContent !== '0%') return;
+  let current = 0;
+  const target = 94;
+  const duration = 1500;
+  const startTime = performance.now();
+  
+  function step(now) {
+    const progress = Math.min((now - startTime) / duration, 1);
+    current = Math.floor(progress * target);
+    pctEl.textContent = current + '%';
+    if(progress < 1) requestAnimationFrame(step);
   }
-}, { threshold: 0.18 });
-document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  requestAnimationFrame(step);
+}
 
-const pctEl = document.getElementById('cmpPct');
-const ioPct = new IntersectionObserver(entries => {
-  if (!entries[0].isIntersecting) return;
-  ioPct.disconnect();
-  if (reduceMotion) { pctEl.textContent = '87%'; return; }
-  const start = performance.now(), dur = 1500;
-  (function tick(now) {
-    const t = Math.min(1, (now - start) / dur);
-    const eased = 1 - Math.pow(1 - t, 3);
-    pctEl.textContent = Math.round(87 * eased) + '%';
-    if (t < 1) requestAnimationFrame(tick);
-  })(start);
-}, { threshold: 0.5 });
-ioPct.observe(document.getElementById('cmpBlock'));
-
-const ioChat = new IntersectionObserver(entries => {
-  if (!entries[0].isIntersecting) return;
-  document.getElementById('chatDemo').classList.add('in');
-  ioChat.disconnect();
-}, { threshold: 0.4 });
-ioChat.observe(document.getElementById('chatDemo'));
+/* ═════════════════ CONTROL NAV SCROLL ═════════════════ */
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('nav');
+  if(window.scrollY > 50) nav.classList.add('scrolled');
+  else nav.classList.remove('scrolled');
+});
 </script>
 </body>
 </html>
